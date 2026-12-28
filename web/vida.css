@@ -1,0 +1,66 @@
+@font-face { font-family: Inter; src: url(fuentes/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(fuentes/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+body { margin: 0; background: #0c1512; }
+
+/* Todo cuelga de .vida para no afectar al resto de la web. */
+.vida {
+  position: relative;
+  --fondo: #0c1512;
+  --panel: #1a2521;
+  --claro: #f0f5f1;
+  --verde: #4ce48f;
+  --verde-oscuro: #10713d;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  background: var(--fondo);
+  color: var(--claro);
+  font: 17px/1.6 Inter, system-ui, sans-serif;
+}
+.vida *, .vida *::before { box-sizing: border-box; min-width: 0; }
+.vida .banda { padding: clamp(28px, 4vw, 56px) max(16px, calc((100% - 1200px) / 2), 3vw); }
+.vida h1, .vida h2, .vida h3 { font-family: var(--mono); font-weight: 700; line-height: 1.15; margin: 0; text-wrap: balance; }
+.vida h1 { font-size: clamp(30px, 5vw, 48px); }
+.vida h2 { font-size: clamp(23px, 3vw, 30px); }
+.vida h3 { font-size: 17px; }
+.vida p { margin: 0; max-width: 66ch; }
+.vida .entrada { color: #c3cec8; margin: 10px 0 22px; }
+
+/* Tablero */
+.vida canvas { display: block; width: 100%; border: 2px solid #2c3d36; cursor: crosshair; touch-action: none; }
+.vida .datos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; padding: 10px 0 16px; font: 15px/1.5 var(--mono); }
+.vida .datos b { color: var(--verde); font-variant-numeric: tabular-nums; }
+.vida .datos [data-aviso] { flex: 1 1 320px; font-family: Inter, system-ui, sans-serif; color: #c3cec8; }
+
+/* Controles */
+.vida .fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vida .fila + .fila { margin-top: 14px; }
+.vida button { min-height: 44px; padding: 0 16px; border: 2px solid var(--verde); background: none; color: var(--verde); font: 700 15px var(--mono); cursor: pointer; }
+.vida button:hover:not(:disabled) { background: #1d3a2b; }
+.vida button.principal { background: var(--verde); color: var(--fondo); min-width: 112px; }
+.vida button.principal:hover { background: #7bf0ab; }
+.vida button:disabled { opacity: .45; cursor: default; }
+.vida .patrones button { border-color: #3b5047; color: var(--claro); font-weight: 400; }
+.vida .patrones span { font: 700 15px var(--mono); margin-right: 4px; }
+.vida label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: 14px; font-size: 16px; }
+.vida input { accent-color: var(--verde); }
+.vida input[type=range] { width: 130px; }
+.vida input[type=checkbox] { width: 20px; height: 20px; }
+.vida select { min-height: 44px; padding: 0 10px; font: 16px Inter, system-ui, sans-serif; color: var(--claro); background: var(--panel); border: 2px solid #3b5047; }
+.vida :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Explicación */
+.vida .clara { background: var(--claro); color: #0c1512; }
+.vida .reglas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px 28px; margin-top: 28px; }
+.vida .reglas p { font-size: 16px; margin-top: 4px; }
+.vida .caso { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font: 700 22px var(--mono); }
+.vida .mini { display: grid; grid-template-columns: repeat(3, 24px); gap: 3px; }
+.vida .mini i { height: 24px; background: #d3ded7; }
+.vida .mini i.v { background: #1c9a57; }
+.vida .mini i:nth-child(5) { outline: 3px solid #0c1512; outline-offset: -1px; }
+.vida .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px 48px; align-items: start; }
+.vida .dos p + p { margin-top: 14px; }
+.vida .dos h2 { margin-bottom: 14px; }
+.vida pre { margin: 0; padding: 20px; overflow-x: auto; background: var(--panel); font: 14px/1.65 var(--mono); }
+.vida code { font-family: var(--mono); }
+.vida .aire { margin-top: 14px; }
+.vida .volver { display: inline-block; padding: 10px 0; margin-bottom: 8px; color: var(--verde); font: 16px var(--mono); }
+.vida .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juego de la Vida</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="vida.js" defer></script>
+</head>
+<body>
+  <h1>El Juego de la Vida</h1>
+
+  <canvas id="lienzo" width="960" height="480" tabindex="0" role="application"
+    aria-label="Tablero. Flechas para moverte, Intro para cambiar una celda y espacio para iniciar o pausar."></canvas>
+  <p>Generación <b id="generacion">0</b> · Vivas <b id="poblacion">0</b></p>
+
+  <p>
+    <button id="marcha">Iniciar</button>
+    <button id="atras">Atrás</button>
+    <button id="paso">Un paso</button>
+    <button id="azar">Al azar</button>
+    <button id="vaciar">Vaciar</button>
+  </p>
+  <p>
+    <button data-patron="canon">Cañón de Gosper</button>
+    <button data-patron="planeador">Planeador</button>
+    <button data-patron="pulsar">Púlsar</button>
+  </p>
+  <p>
+    <label>Velocidad <input id="velocidad" type="range" min="1" max="30" value="12"></label>
+    <label>Celdas
+      <select id="tamano">
+        <option value="10">Pequeñas</option>
+        <option value="15" selected>Medianas</option>
+        <option value="24">Grandes</option>
+      </select>
+    </label>
+    <label><input id="bordes" type="checkbox"> Unir los bordes</label>
+  </p>
+</body>
+</html>

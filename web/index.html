@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Juego de la Vida | Programa con Jose</title>
+<meta name="description" content="Juego de la Vida de Conway interactivo: dibuja celdas, prueba patrones y mira cómo evolucionan.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://vida.programaconjose.com/">
+<link rel="stylesheet" href="vida.css">
+</head>
+<body>
+
+<section class="vida" data-vida>
+  <div class="banda">
+    <a class="volver" href="https://programaconjose.com/proyectos">← programaconjose.com</a>
+    <h1>El Juego de la Vida</h1>
+    <p class="entrada">Dibuja celdas en el tablero y mira cómo evolucionan solas.</p>
+
+    <canvas data-lienzo tabindex="0" role="application" aria-label="Tablero del Juego de la Vida. Flechas para moverte, Intro para cambiar una celda y espacio para iniciar o pausar."></canvas>
+    <span class="oculto" data-voz role="status"></span>
+    <div class="datos">
+      <span data-aviso role="status"></span>
+      <span>Generación <b data-generacion>0</b></span>
+      <span>Vivas <b data-poblacion>0</b></span>
+    </div>
+
+    <div class="fila">
+      <button type="button" class="principal" data-marcha>Iniciar</button>
+      <button type="button" data-atras>Atrás</button>
+      <button type="button" data-paso>Un paso</button>
+      <button type="button" data-azar>Al azar</button>
+      <button type="button" data-vaciar>Vaciar</button>
+    </div>
+    <div class="fila patrones">
+      <span>Patrones</span>
+      <button type="button" data-patron="canon">Cañón de Gosper</button>
+      <button type="button" data-patron="planeador">Planeador</button>
+      <button type="button" data-patron="nave">Nave ligera</button>
+      <button type="button" data-patron="pulsar">Púlsar</button>
+      <button type="button" data-patron="pentomino">Pentominó R</button>
+      <button type="button" data-patron="bellota">Bellota</button>
+    </div>
+    <div class="fila">
+      <label>Velocidad <input id="vida-velocidad" data-velocidad type="range" min="1" max="30" value="12"></label>
+      <label>Celdas
+        <select id="vida-tamano" data-tamano>
+          <option value="8">Pequeñas</option>
+          <option value="12" selected>Medianas</option>
+          <option value="18">Grandes</option>
+        </select>
+      </label>
+      <label><input id="vida-bordes" data-bordes type="checkbox"> Unir los bordes</label>
+    </div>
+  </div>
+
+  <div class="banda clara">
+    <h2>Cada celda solo mira a sus ocho vecinas</h2>
+    <div class="reglas">
+      <div>
+        <div class="caso" aria-hidden="true"><span class="mini"><i class="v"></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i><i></i><i></i></span>→<span class="mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <h3>Muere por soledad</h3>
+        <p>Una celda viva con menos de dos vecinas vivas muere.</p>
+      </div>
+      <div>
+        <div class="caso" aria-hidden="true"><span class="mini"><i class="v"></i><i class="v"></i><i></i><i class="v"></i><i class="v"></i><i></i><i></i><i></i><i></i></span>→<span class="mini"><i class="v"></i><i class="v"></i><i></i><i class="v"></i><i class="v"></i><i></i><i></i><i></i><i></i></span></div>
+        <h3>Sobrevive</h3>
+        <p>Con dos o tres vecinas vivas, sigue viva.</p>
+      </div>
+      <div>
+        <div class="caso" aria-hidden="true"><span class="mini"><i></i><i class="v"></i><i></i><i class="v"></i><i class="v"></i><i class="v"></i><i></i><i class="v"></i><i></i></span>→<span class="mini"><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i></span></div>
+        <h3>Muere por exceso</h3>
+        <p>Con más de tres vecinas vivas, muere.</p>
+      </div>
+      <div>
+        <div class="caso" aria-hidden="true"><span class="mini"><i class="v"></i><i class="v"></i><i></i><i class="v"></i><i></i><i></i><i></i><i></i><i></i></span>→<span class="mini"><i class="v"></i><i class="v"></i><i></i><i class="v"></i><i class="v"></i><i></i><i></i><i></i><i></i></span></div>
+        <h3>Nace</h3>
+        <p>Una celda muerta con tres vecinas vivas, ni más ni menos, cobra vida.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="banda">
+    <div class="dos">
+      <div>
+        <h2>Las reglas caben en cuatro líneas</h2>
+        <p>Todas las celdas cambian a la vez. Por eso el resultado se escribe en un tablero nuevo: si se modificara el mismo que se está leyendo, las primeras celdas alterarían el recuento de las siguientes.</p>
+        <p>Cada celda guarda su edad en lugar de un simple «viva» o «muerta». Así el color las distingue: blancas al nacer, verdes después y más oscuras cuando llevan 12 generaciones o más.</p>
+        <p>Con «Unir los bordes», lo que sale por un lado entra por el contrario. Pruébalo con el planeador. Con el cañón pasa algo curioso: sus propios planeadores dan la vuelta y acaban destruyéndolo.</p>
+      </div>
+      <pre tabindex="0" aria-label="Código de las reglas"><code>const edad = celdas[i];
+
+if (edad &amp;&amp; (vecinas === 2 || vecinas === 3))
+  nueva[i] = Math.min(edad + 1, 255);
+else if (!edad &amp;&amp; vecinas === 3)
+  nueva[i] = 1;</code></pre>
+    </div>
+  </div>
+
+  <div class="banda clara">
+    <h2>Un juego sin jugadores</h2>
+    <p class="aire">Lo ideó el matemático John Conway y se dio a conocer en 1970, en la columna de Martin Gardner en <i>Scientific American</i>. Tú solo eliges cómo empieza; el resto sale de las reglas. Conway creía que ningún patrón podía crecer sin fin y ofreció 50 dólares a quien demostrara lo que ocurría. Ese mismo año, el equipo de Bill Gosper, en el MIT, ganó el premio con el cañón que ves al abrir esta página.</p>
+  </div>
+</section>
+<script type="module" src="vida.js"></script>
+
+</body>
+</html>
