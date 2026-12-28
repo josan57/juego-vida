@@ -1,10 +1,14 @@
 # Cambios
 
+## 28 de diciembre de 2026, pie legal
+
+- Añadidos al pie los enlaces al aviso legal, la privacidad y la política de cookies.
+
 ## 28 de diciembre de 2026, revisión
 
 ### Corregido
 - El texto de la bellota decía que tarda miles de generaciones en calmarse, y en este tablero no es cierto.
-- «Atrás» dejaba de funcionar después de cambiar el tamaño de las celdas o de la ventana.
+- «Atrás» perdía los pasos anteriores al cambiar el tamaño de las celdas o el ancho de la ventana.
 - «Atrás» no recuperaba el texto de debajo del tablero.
 - Al volver al tamaño anterior se perdían las celdas que no habían cabido.
 - Intro no hacía nada en el tablero hasta pulsar una flecha.

@@ -64,3 +64,9 @@ body { margin: 0; background: #0c1512; }
 .vida .aire { margin-top: 14px; }
 .vida .volver { display: inline-block; padding: 10px 0; margin-bottom: 8px; color: var(--verde); font: 16px var(--mono); }
 .vida .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Pie con los enlaces legales */
+.vida .pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 40px; border-top: 2px solid var(--verde); font-size: 16px; }
+.vida .pie p { flex: 1 1 340px; color: #c3cec8; }
+.vida .pie nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.vida .pie a { display: inline-block; padding: 10px 0; color: var(--verde); font: 16px var(--mono); }
